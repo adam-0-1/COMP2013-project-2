@@ -6,6 +6,8 @@ export default function ProductsContainer({
   handleRemoveQuantity,
   handleAddToCart,
   productQuantity,
+  handleDeleteProduct,
+  handleEditClick,
 }) {
   return (
     <div className="ProductsContainer">
@@ -17,8 +19,10 @@ export default function ProductsContainer({
           handleRemoveQuantity={handleRemoveQuantity}
           handleAddToCart={handleAddToCart}
           productQuantity={
-            productQuantity.find((p) => p.id === product.id).quantity
+            productQuantity.find((p) => p.id === product.id)?.quantity || 0
           }
+          handleDeleteProduct={handleDeleteProduct}
+          handleEditClick={handleEditClick}
         />
       ))}
     </div>

@@ -1,6 +1,7 @@
 import QuantityCounter from "./QuantityCounter";
 
 export default function ProductCard({
+  id,
   productName,
   brand,
   image,
@@ -9,23 +10,17 @@ export default function ProductCard({
   handleAddQuantity,
   handleRemoveQuantity,
   handleAddToCart,
-  id,
+  handleDeleteProduct,
+  handleEditClick,
 }) {
+  const productData = { id, productName, brand, image, price };
+
   return (
     <div className="ProductCard">
       <h3>{productName}</h3>
-      <img src={image} alt="" />
+      <img src={image} alt={productName} />
       <h4>{brand}</h4>
-      {/* <div className="ProductQuantityDiv">
-        <div onClick={() => handleRemoveQuantity(id)} className="QuantityBtn">
-          <p>➖</p>
-        </div>
-
-        <p>{productQuantity}</p>
-        <div onClick={() => handleAddQuantity(id)} className="QuantityBtn">
-          <p>➕</p>
-        </div>
-      </div> */}
+      
       <QuantityCounter
         handleAddQuantity={handleAddQuantity}
         productQuantity={productQuantity}
@@ -33,8 +28,28 @@ export default function ProductCard({
         id={id}
         mode="product"
       />
+      
       <h3>{price}</h3>
-      <button onClick={() => handleAddToCart(id)}>Add to Cart</button>
+      <div className="ProductCardButtons">
+        <button onClick={() => handleAddToCart(id)} className="AddCartBtn">
+          Add to Cart
+        </button>
+
+        <button 
+          onClick={() => handleEditClick(productData)} 
+          className="EditButton"
+        >
+          Edit
+        </button>
+        
+        <button 
+          onClick={() => handleDeleteProduct(id)} 
+          className="RemoveButton"
+        >
+          Delete
+        </button>
+      </div>
+      
     </div>
   );
 }
